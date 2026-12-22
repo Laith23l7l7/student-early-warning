@@ -1,0 +1,7 @@
+model,best_params,train_auc,val_auc,val_auc_std
+KNN,"{""clf__n_neighbors"": 51, ""clf__weights"": ""distance""}",1.0,0.8339994451348207,0.005947839885525047
+Naive Bayes,"{""clf__var_smoothing"": 1.0}",0.809251313662941,0.8049694230482689,0.00673748595898741
+Decision Tree,"{""clf__max_depth"": 8, ""clf__min_samples_leaf"": 30}",0.8938618727271731,0.8365142534871769,0.012935425503712987
+Random Forest,"{""clf__max_depth"": null, ""clf__min_samples_leaf"": 5}",0.9549117762933499,0.8676904754870354,0.009985101299262514
+Logistic Regression,"{""clf__alpha"": 1}",0.8856985696968087,0.8755447524083768,0.006829673050941148
+SVM,"{""clf__C"": 1, ""clf__gamma"": 0.01}",0.8903910908843458,0.8744802857665135,0.009852214130379962

@@ -1,0 +1,69 @@
+
+final_test_all_models
+                   model   auc  brier  threshold  accuracy  precision  recall    f1  TN  FP  FN  TP  cost_per_student
+                     KNN 0.850  0.136       0.18     0.667      0.489   0.894 0.633 336 265  30 254             0.469
+             Naive Bayes 0.817  0.151       0.22     0.672      0.494   0.849 0.624 354 247  43 241             0.522
+           Decision Tree 0.869  0.171       0.27     0.666      0.489   0.933 0.642 324 277  19 265             0.420
+           Random Forest 0.885  0.120       0.15     0.690      0.510   0.933 0.659 346 255  19 265             0.395
+     Logistic Regression 0.890  0.114       0.17     0.730      0.549   0.891 0.679 393 208  31 253             0.410
+                     SVM 0.888  0.119       0.20     0.775      0.607   0.852 0.709 444 157  42 242             0.415
+Baseline: flag everybody 0.500    NaN       0.50     0.321      0.321   1.000 0.486   0 601   0 284             0.679
+   Baseline: flag nobody 0.500    NaN       0.50     0.679      0.000   0.000 0.000 601   0 284   0             1.605
+
+final_test_ci
+          metric   low  high
+             auc 0.863 0.916
+       precision 0.501 0.597
+          recall 0.854 0.926
+              f1 0.636 0.717
+cost_per_student 0.348 0.478
+
+error_by_group
+       group               value   n  dropouts  recall  false_alarm_rate
+      gender              female 564       138   0.870             0.315
+      gender                male 321       146   0.911             0.423
+         age                 25+ 233       131   0.962             0.549
+         age                 <25 652       153   0.830             0.305
+  attendance             daytime 788       241   0.888             0.333
+  attendance             evening  97        43   0.907             0.481
+units passed                 all 337        21   0.238             0.136
+units passed                none  99        94   1.000             1.000
+units passed not enrolled in any  34        21   1.000             1.000
+units passed                some 415       148   0.899             0.551
+
+error_worst_missed_dropouts
+    p  age  course  scholarship  s1_enrolled  s1_evaluations  s1_approved  s1_grade
+0.013   19     171            0           12              13           12    12.333
+0.021   19    9500            1            7               7            7    12.496
+0.029   18    9238            1            6               6            6    13.833
+0.038   18    9500            1            7               7            7    12.719
+0.049   23    9500            0            8              11            7    11.329
+0.054   18    9500            0            7              10            7    12.900
+0.060   40    9238            1            6               7            6    12.333
+0.069   18    9773            1            6               6            6    15.000
+
+error_worst_false_alarms
+    p  age  course  scholarship  s1_enrolled  s1_evaluations  s1_approved  s1_grade
+0.996   53    9254            0           11              12            2      15.0
+0.856   20    9773            0            6              12            1      17.0
+0.849   25      33            0           10              13            5      11.6
+0.837   18    9119            0            5              10            0       0.0
+0.833   19    9119            0            5              10            0       0.0
+0.823   19    9147            0            5               6            0       0.0
+0.808   22    9119            0            5               9            0       0.0
+0.781   19    9556            0            7              11            0       0.0
+
+exp5_robustness
+                      scenario   n  dropout_rate  flagged   auc  brier  threshold  accuracy  precision  recall    f1  TN  FP  FN  TP  cost_per_student
+                         clean 885         0.321    0.521 0.890  0.114       0.17     0.730      0.549   0.891 0.679 393 208  31 253             0.410
+         10% of values missing 885         0.321    0.506 0.870  0.124       0.17     0.729      0.549   0.866 0.672 399 202  38 246             0.443
+         30% of values missing 885         0.321    0.476 0.804  0.155       0.17     0.712      0.534   0.792 0.638 405 196  59 225             0.555
+         50% of values missing 885         0.321    0.411 0.752  0.190       0.17     0.697      0.522   0.669 0.586 427 174  94 190             0.728
+semester 1 results all missing 885         0.321    0.534 0.608  0.247       0.17     0.567      0.395   0.658 0.494 315 286  97 187             0.871
+              noise = 0.25 std 885         0.321    0.537 0.874  0.123       0.17     0.712      0.531   0.887 0.664 378 223  32 252             0.433
+               noise = 0.5 std 885         0.321    0.545 0.845  0.139       0.17     0.677      0.498   0.845 0.627 359 242  44 240             0.522
+               noise = 1.0 std 885         0.321    0.547 0.769  0.208       0.17     0.650      0.473   0.806 0.596 346 255  55 229             0.599
+   shift: 2 fewer units passed 885         0.321    0.886 0.871  0.175       0.17     0.426      0.357   0.986 0.524  97 504   4 280             0.592
+shift: new unknown course code 885         0.321    0.600 0.891  0.116       0.17     0.671      0.493   0.923 0.643 332 269  22 262             0.428
+             subgroup: age 25+ 233         0.562    0.781 0.905  0.122       0.17     0.738      0.692   0.962 0.805  46  56   5 126             0.348
+            subgroup: age < 25 652         0.235    0.428 0.859  0.111       0.17     0.727      0.455   0.830 0.588 347 152  26 127             0.433

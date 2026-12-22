@@ -1,0 +1,24 @@
+{
+  "KNN": {
+    "clf__n_neighbors": 51,
+    "clf__weights": "distance"
+  },
+  "Naive Bayes": {
+    "clf__var_smoothing": 1.0
+  },
+  "Decision Tree": {
+    "clf__max_depth": 8,
+    "clf__min_samples_leaf": 30
+  },
+  "Random Forest": {
+    "clf__max_depth": null,
+    "clf__min_samples_leaf": 5
+  },
+  "Logistic Regression": {
+    "clf__alpha": 1
+  },
+  "SVM": {
+    "clf__C": 1,
+    "clf__gamma": 0.01
+  }
+}

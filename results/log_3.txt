@@ -1,0 +1,30 @@
+
+exp3_best
+              model                                          best_params  train_auc  val_auc  val_auc_std
+                KNN {"clf__n_neighbors": 51, "clf__weights": "distance"}      1.000    0.834        0.006
+        Naive Bayes                          {"clf__var_smoothing": 1.0}      0.809    0.805        0.007
+      Decision Tree   {"clf__max_depth": 8, "clf__min_samples_leaf": 30}      0.894    0.837        0.013
+      Random Forest {"clf__max_depth": null, "clf__min_samples_leaf": 5}      0.955    0.868        0.010
+Logistic Regression                                    {"clf__alpha": 1}      0.886    0.876        0.007
+                SVM                    {"clf__C": 1, "clf__gamma": 0.01}      0.890    0.874        0.010
+
+exp3_curves
+        model  value  train_auc  val_auc
+          KNN      1      1.000    0.700
+          KNN      3      0.939    0.771
+          KNN      5      0.915    0.795
+          KNN     11      0.885    0.812
+          KNN     21      0.868    0.821
+          KNN     51      0.852    0.830
+          KNN    101      0.839    0.826
+          KNN    301      0.828    0.823
+          KNN   1001      0.823    0.823
+Decision Tree      1      0.759    0.759
+Decision Tree      2      0.808    0.803
+Decision Tree      3      0.841    0.829
+Decision Tree      4      0.857    0.829
+Decision Tree      6      0.891    0.812
+Decision Tree      8      0.930    0.774
+Decision Tree     12      0.985    0.698
+Decision Tree     16      0.998    0.692
+Decision Tree     20      1.000    0.708

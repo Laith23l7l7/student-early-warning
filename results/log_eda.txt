@@ -1,0 +1,45 @@
+Matplotlib is building the font cache; this may take a moment.
+
+eda_train
+                 feature                                                    description   type  used  missing  unique   min   median      max iqr_outliers
+          marital_status                                            Marital status code   code  True        0       6  1.00    1.000    6.000             
+        application_mode                                           Admission route code   code  True        0      18  1.00   17.000   57.000             
+       application_order             Preference order of this course (0 = first choice) number  True        0       8  0.00    1.000    9.000          428
+                  course                                          Degree programme code   code  True        0      17 33.00 9238.000 9991.000             
+                 daytime                                       1 = daytime, 0 = evening number  True        0       2  0.00    1.000    1.000             
+      prev_qualification                                    Previous qualification code   code  True        0      16  1.00    1.000   43.000             
+prev_qualification_grade                            Previous qualification grade, 0-200 number  True        0      98 95.00  133.100  190.000          132
+             nationality                                               Nationality code   code False        0      19  1.00    1.000  109.000             
+    mother_qualification                                    Mother's qualification code   code False        0      27  1.00   19.000   44.000             
+    father_qualification                                    Father's qualification code   code False        0      31  1.00   19.000   44.000             
+       mother_occupation                                       Mother's occupation code   code False        0      31  0.00    5.000  194.000             
+       father_occupation                                       Father's occupation code   code False        0      43  0.00    7.000  195.000             
+         admission_grade                                         Admission grade, 0-200 number  True        0     588 95.00  126.000  190.000          109
+               displaced                                          1 = displaced student number  True        0       2  0.00    1.000    1.000             
+           special_needs                              1 = has special educational needs number  True        0       2  0.00    0.000    1.000             
+                  debtor 1 = has debts to the institution (recording date undocumented) number False        0       2  0.00    0.000    1.000             
+      tuition_up_to_date                    1 = fees paid (recording date undocumented) number False        0       2  0.00    1.000    1.000             
+                  gender                                           1 = male, 0 = female number False        0       2  0.00    0.000    1.000             
+             scholarship                                        1 = holds a scholarship number  True        0       2  0.00    0.000    1.000             
+                     age                                               Age at enrolment number  True        0      45 17.00   20.000   62.000          340
+           international                                      1 = international student number False        0       2  0.00    0.000    1.000             
+             s1_credited                                      Semester 1 units credited number  True        0      21  0.00    0.000   20.000          467
+             s1_enrolled                                      Semester 1 units enrolled number  True        0      23  0.00    6.000   26.000          329
+          s1_evaluations                               Semester 1 number of evaluations number  True        0      35  0.00    8.000   45.000          123
+             s1_approved                                        Semester 1 units passed number  True        0      23  0.00    5.000   26.000          134
+                s1_grade                                 Semester 1 average grade, 0-20 number  True        0     685  0.00   12.333   18.000          592
+        s1_no_evaluation                            Semester 1 units without evaluation number  True        0      10  0.00    0.000   12.000          235
+             s2_credited                                      Semester 2 units credited number False        0      19  0.00    0.000   19.000          422
+             s2_enrolled                                      Semester 2 units enrolled number False        0      21  0.00    6.000   23.000          284
+          s2_evaluations                               Semester 2 number of evaluations number False        0      30  0.00    8.000   33.000           88
+             s2_approved                                        Semester 2 units passed number False        0      20  0.00    5.000   20.000           35
+                s2_grade                                 Semester 2 average grade, 0-20 number False        0     667  0.00   12.221   18.571          710
+        s2_no_evaluation                            Semester 2 units without evaluation number False        0      10  0.00    0.000   12.000          215
+            unemployment                                           Unemployment rate, % number  True        0      10  7.60   11.100   16.200            0
+               inflation                                              Inflation rate, % number  True        0       9 -0.80    1.400    3.700            0
+                     gdp                                                  GDP indicator number  True        0      10 -4.06    0.320    3.510            0
+Dropout rate: 0.3212771969482905 | zero units enrolled: 146
+
+real	0m33.442s
+user	0m0.046s
+sys	0m0.015s

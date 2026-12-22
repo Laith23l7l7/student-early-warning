@@ -1,0 +1,16 @@
+Matplotlib is building the font cache; this may take a moment.
+
+exp0_leakage
+              model                 features  train_auc  val_auc  val_auc_std  val_f1  val_recall  val_precision
+Logistic Regression main (end of semester 1)      0.886    0.876        0.007   0.695       0.619          0.795
+Logistic Regression + finance (date unknown)      0.905    0.896        0.006   0.754       0.691          0.832
+Logistic Regression   + personal and parents      0.899    0.882        0.005   0.708       0.642          0.792
+Logistic Regression   + semester 2 (LEAKAGE)      0.911    0.902        0.010   0.742       0.675          0.826
+      Random Forest main (end of semester 1)      1.000    0.866        0.009   0.680       0.593          0.798
+      Random Forest + finance (date unknown)      1.000    0.891        0.008   0.735       0.663          0.827
+      Random Forest   + personal and parents      1.000    0.870        0.012   0.679       0.588          0.803
+      Random Forest   + semester 2 (LEAKAGE)      1.000    0.895        0.011   0.737       0.661          0.833
+
+real	2m27.677s
+user	0m0.016s
+sys	0m0.078s

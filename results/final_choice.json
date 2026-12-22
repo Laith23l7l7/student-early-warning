@@ -1,0 +1,33 @@
+{
+  "model": "Logistic Regression",
+  "params": {
+    "clf__alpha": 1
+  },
+  "threshold": 0.17,
+  "all": {
+    "KNN": {
+      "threshold": 0.18,
+      "cost": 0.5083356880474711
+    },
+    "Naive Bayes": {
+      "threshold": 0.22,
+      "cost": 0.5258547612319865
+    },
+    "Decision Tree": {
+      "threshold": 0.27,
+      "cost": 0.5145521333710088
+    },
+    "Random Forest": {
+      "threshold": 0.15,
+      "cost": 0.4314778185928228
+    },
+    "Logistic Regression": {
+      "threshold": 0.17,
+      "cost": 0.4184797965526985
+    },
+    "SVM": {
+      "threshold": 0.2,
+      "cost": 0.41961005933879625
+    }
+  }
+}
