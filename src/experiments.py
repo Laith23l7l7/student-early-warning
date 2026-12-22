@@ -1,6 +1,6 @@
-"""Experiments on TRAINING data only. Usage: python -m src.experiments 0|1|2|3|4|eda
+"""Experiments on TRAINING data only. Usage: python -m src.experiments 0|1|2|3|4|eda|figures
 
-Run 3 before 4 (4 needs the tuned hyperparameters).
+Run 3 before 4 (4 needs the tuned hyperparameters). "figures" needs final_eval first.
 """
 import json
 import sys
@@ -183,5 +183,34 @@ def exp4():
     print("\nChosen:", winner, chosen[winner])
 
 
+def figures():
+    """Report figures: logistic regression coefficients (training data) and saved robustness results."""
+    X, y = load_train()
+    best = json.loads((RESULTS / "best_params.json").read_text())
+    pipe = make_pipeline("Logistic Regression", best["Logistic Regression"]).fit(X, y)
+    coef = pd.Series(pipe["clf"].coef_[0], index=pipe["prep"].get_feature_names_out())
+    num = coef[coef.index.str.startswith("num__")].rename(lambda n: n[5:]).sort_values(key=abs, ascending=False)
+    save([{"feature": k, "coefficient": v} for k, v in num.items()], "lr_coefficients")
+    fig, ax = plt.subplots(figsize=(7, 3.6))
+    top = num.head(10)[::-1]
+    ax.barh(top.index, top, color=["#c0504d" if v > 0 else "#4f81bd" for v in top])
+    ax.axvline(0, color="black", lw=0.8)
+    ax.set(xlabel="coefficient per 1 std (positive = higher dropout risk)", title="Logistic Regression, numeric features")
+    fig.tight_layout()
+    fig.savefig(FIGURES / "lr_coefficients.png", dpi=150)
+
+    r = pd.read_csv(RESULTS / "exp5_robustness.csv")
+    r = r[~r.scenario.str.startswith("subgroup")][::-1]
+    fig, ax = plt.subplots(figsize=(7, 3.8))
+    pos = np.arange(len(r))
+    ax.barh(pos + 0.2, r.auc, 0.4, label="ROC-AUC")
+    ax.barh(pos - 0.2, r.cost_per_student, 0.4, label="cost per student")
+    ax.set_yticks(pos, r.scenario)
+    ax.set(xlim=(0, 1), title="Damaged copies of the test set")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.28), ncol=2)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "exp5_robustness.png", dpi=150)
+
+
 if __name__ == "__main__":
-    {"0": exp0, "1": exp1, "2": exp2, "3": exp3, "4": exp4, "eda": eda}[sys.argv[1]]()
+    {"0": exp0, "1": exp1, "2": exp2, "3": exp3, "4": exp4, "eda": eda, "figures": figures}[sys.argv[1]]()

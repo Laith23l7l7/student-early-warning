@@ -26,6 +26,7 @@ py -m venv .venv
 | `src.experiments 3` | tuning, underfitting and overfitting |
 | `src.experiments 4` | metrics, calibration, threshold, model choice (needs 3) |
 | `src.final_eval` | test set, error analysis, robustness, saves the model (needs 4) |
+| `src.experiments figures` | coefficient and robustness figures (needs final_eval) |
 | `streamlit run app/streamlit_app.py` | the application |
 
 ## Code map
@@ -43,4 +44,4 @@ Results are in `results/`, figures in `reports/figures/`, and the trial history 
 
 ## Disclosure
 
-The initial code was written with an AI assistant (Claude Code). Individual contribution statement: to be completed by the students.
+The initial code was written with an AI assistant (Claude Code). Individual project by Laith Mustafa.
